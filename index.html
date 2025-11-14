@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Цифровая платформа оценки абитуриентов</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f1f4f9;
+      color: #0f172a;
+    }
+    .шапка {
+      background: linear-gradient(135deg, #005aa9, #007bc4, #00a0e3);
+      color: #ffffff;
+      padding: 20px 16px 28px 16px;
+    }
+    .шапка-содержимое {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+    }
+    .шапка-логотипы {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .логотип-бейдж {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .шапка-заголовок {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .шапка-текст {
+      font-size: 14px;
+      max-width: 540px;
+      opacity: 0.94;
+    }
+    .шапка-кнопки {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .кнопка-герой-основная {
+      border-radius: 999px;
+      padding: 9px 20px;
+      border: none;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 600;
+      background: #ff8a00;
+      color: #ffffff;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+    .кнопка-герой-вторичная {
+      border-radius: 999px;
+      padding: 9px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 500;
+      background: transparent;
+      color: #ffffff;
+    }
+    .шапка-баннер {
+      background: rgba(15, 23, 42, 0.14);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-rows: auto auto;
+      gap: 4px;
+    }
+    .шапка-баннер-заголовок {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .шапка-баннер-текст {
+      font-size: 12px;
+      opacity: 0.95;
+    }
+    .приложение {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 32px 16px;
+    }
+    h1 {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 16px 0 8px;
+    }
+    h3 {
+      font-size: 14px;
+      margin: 8px 0 4px 0;
+    }
+    .подзаголовок {
+      color: #64748b;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    .карточка {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 16px 20px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      margin-bottom: 16px;
+    }
+    .форма-сетка {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px 16px;
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      font-size: 13px;
+      gap: 4px;
+    }
+    label span {
+      font-weight: 500;
+    }
+    input[type="text"],
+    input[type="number"],
+    select {
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid #d4d4dd;
+      font-size: 13px;
+      background: #f9fafb;
+    }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      margin: 0;
+    }
+    .строка-флажок {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .строка-флажок input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+    }
+    .подсказка {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+    .кнопки {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    button {
+      border-radius: 999px;
+      padding: 8px 16px;
+      border: none;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .кнопка-основная {
+      background: #005aa9;
+      color: white;
+    }
+    .кнопка-вторичная {
+      background: #e5e7eb;
+      color: #111827;
+    }
+    .кнопка-опасная {
+      background: #f97373;
+      color: white;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+    th,
+    td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+    }
+    th {
+      background: #f3f4f6;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    tbody tr:nth-child(even) {
+      background: #f9fafb;
+    }
+    .ярлык {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: #e0ecff;
+      color: #0b4ea2;
+    }
+    .макет {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 1000px) {
+      .шапка-содержимое {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .макет {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .вкладки {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .вкладка {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .вкладка-активная {
+      background: #005aa9;
+      color: white;
+      border-color: #005aa9;
+    }
+    .секция {
+      display: none;
+    }
+    .секция-активная {
+      display: block;
+    }
+    .полоса-прогресса {
+      height: 10px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      overflow: hidden;
+    }
+    .полоса-прогресса-внутри {
+      height: 100%;
+      background: #005aa9;
+    }
+    .индикаторы-сетка {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .индикатор {
+      padding: 12px;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      font-size: 13px;
+    }
+    .индикатор-значение {
+      font-size: 20px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .прокрутка-таблицы {
+      max-height: 420px;
+      overflow: auto;
+    }
+    .блок-группы {
+      border-top: 1px solid #e5e7eb;
+      margin-top: 10px;
+      padding-top: 10px;
+    }
+    .строка-количество {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 0.7fr);
+      gap: 8px;
+      align-items: center;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .строка-количество input[type="number"] {
+      width: 100%;
+    }
+    .слабый {
+      color: #9ca3af;
+    }
+    .файлы-подтверждения {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #f3f4ff;
+      border: 1px dashed #a5b4fc;
+      font-size: 12px;
+    }
+    .файлы-подтверждения input[type="file"] {
+      margin-top: 6px;
+      font-size: 12px;
+    }
+    .список-инструкций {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .список-инструкций ul {
+      padding-left: 18px;
+      margin-top: 4px;
+      margin-bottom: 8px;
+    }
+    .список-инструкций li {
+      margin-bottom: 2px;
+    }
+    .таблица-инструкций th,
+    .таблица-инструкций td {
+      text-align: left;
+      white-space: normal;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+<!-- HTML BODY TRUNCATED IN THIS FILE JUST FOR CREATION DEMO -->
+</body>
+</html>
